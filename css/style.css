@@ -1,0 +1,198 @@
+/* --- Configurações Gerais e Paleta de Cores --- */
+:root {
+    --primary-color: #1a252f;    /* Azul Escuro / Elegante */
+    --accent-color: #34495e;     /* Cinza Azulado médio */
+    --bg-light: #f8f9fa;         /* Fundo bem claro */
+    --text-dark: #2c3e50;        /* Texto principal */
+    --text-muted: #7f8c8d;       /* Descrições */
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Topo (Header) --- */
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.logo-container h1 {
+    font-size: 2.2rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    color: #d4af37; /* Toque dourado elegante para o ícone */
+    margin-bottom: 5px;
+}
+
+/* --- Menu de Navegação --- */
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-bottom: 2px solid transparent;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--white);
+    border-bottom: 2px solid var(--white);
+}
+
+/* --- Seções de Categorias --- */
+.category-section {
+    padding: 60px 0 20px 0;
+}
+
+.category-section h2 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+}
+
+/* --- Grid de Produtos --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    padding: 15px 15px 5px 15px;
+    color: var(--primary-color);
+}
+
+.product-card .description {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding: 0 15px 15px 15px;
+    flex-grow: 1; /* Faz com que o preço fique sempre alinhado na base */
+}
+
+.product-card .price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    padding: 0 15px 20px 15px;
+}
+
+/* --- Rodapé (Footer) --- */
+footer {
+    background-color: var(--primary-color);
+    color: #bdc3c7;
+    margin-top: 80px;
+    padding: 40px 0 10px 0;
+    font-size: 0.95rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px 30px 20px;
+    border-bottom: 1px solid var(--accent-color);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-brand h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.footer-dev strong {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: #7f8c8d;
+}
+
+/* --- Responsividade (Mobile) --- */
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav ul {
+        gap: 10px;
+    }
+    nav ul li a {
+        font-size: 0.85rem;
+    }
+}
